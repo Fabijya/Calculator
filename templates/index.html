@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Облачный Калькулятор</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .calculator { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        input, select, button { margin: 10px 0; padding: 10px; font-size: 16px; width: 100%; box-sizing: border-box; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; border-radius: 5px; font-weight: bold;}
+        button:hover { background-color: #0056b3; }
+        .result { margin-top: 20px; font-size: 20px; font-weight: bold; color: #28a745; }
+        .error { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2>Калькулятор</h2>
+        <form action="/calculate" method="POST">
+            <input type="number" step="any" name="num1" placeholder="Первое число" required>
+
+            <select name="operation">
+                <option value="+">Сложение (+)</option>
+                <option value="-">Вычитание (-)</option>
+                <option value="*">Умножение (*)</option>
+                <option value="/">Деление (/)</option>
+            </select>
+
+            <input type="number" step="any" name="num2" placeholder="Второе число" required>
+
+            <button type="submit">Посчитать</button>
+        </form>
+
+        {% if result %}
+            <div class="result {% if 'Ошибка' in result %}error{% endif %}">
+                {{ result }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
